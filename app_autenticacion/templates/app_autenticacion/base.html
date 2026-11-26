@@ -177,5 +177,12 @@
     <main class="container py-5">
         {% block content %}{% endblock %}
     </main>
+    <script>
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+    </script>
 </body>
 </html>
