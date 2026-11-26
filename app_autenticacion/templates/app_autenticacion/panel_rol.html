@@ -3,11 +3,10 @@
 {% block title %}{{ titulo }}{% endblock %}
 
 {% block content %}
-<div class="card shadow-sm border-0 p-4">
-    <h3 class="fw-bold text-success">{{ titulo }}</h3>
-    <p class="mb-3">{{ descripcion }}</p>
-    <div>
-        <a href="{% url 'inicio' %}" class="btn btn-secondary btn-sm">Volver al inicio</a>
-    </div>
+<div class="panel-card p-4 p-md-5">
+    <span class="role-pill">Vista por Grupo</span>
+    <h1 class="h4 fw-bold text-white mt-2 mb-2">{{ titulo }}</h1>
+    <p class="mb-4" style="color: var(--text-muted);">{{ descripcion }}</p>
+    <a href="{% url 'inicio' %}" class="btn-ghost small">Volver al inicio</a>
 </div>
 {% endblock %}
