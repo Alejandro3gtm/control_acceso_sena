@@ -1,0 +1,38 @@
+{% extends 'app_autenticacion/base.html' %}
+
+{% block title %}Usuarios del Sistema{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold text-success mb-0">Usuarios Registrados</h4>
+        <a href="{% url 'inicio' %}" class="btn btn-secondary btn-sm">Volver</a>
+    </div>
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Usuario</th>
+                <th>Correo</th>
+                <th>Grupos</th>
+                <th>Activo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td class="fw-semibold">{{ u.username }}</td>
+                <td>{{ u.email|default:"—" }}</td>
+                <td>
+                    {% for g in u.groups.all %}
+                        <span class="badge bg-success">{{ g.name }}</span>
+                    {% empty %}
+                        <span class="text-muted small">Sin grupo</span>
+                    {% endfor %}
+                </td>
+                <td>{{ u.is_active|yesno:"Sí,No" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
