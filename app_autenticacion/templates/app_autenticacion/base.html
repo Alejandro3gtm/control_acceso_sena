@@ -180,6 +180,7 @@
         <span class="text-secondary small d-none d-sm-inline">
             <span class="mono">{{ request.user.username }}</span>
         </span>
+        <a href="{% url 'app_cartelera:ver_peliculas' %}" class="btn-ghost btn-sm py-1 px-3 small">Cartelera</a>
         <a href="{% url 'cerrar_sesion' %}" class="btn-ghost btn-sm py-1 px-3 small">Salir</a>
     </div>
     {% endif %}

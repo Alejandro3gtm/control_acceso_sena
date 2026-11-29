@@ -35,7 +35,7 @@ def autenticacion(request):
 
     return render(request, 'app_autenticacion/autenticacion.html')
 
-
+@never_cache
 def cerrar_sesion(request):
     logout(request)
     return redirect('autenticacion')
